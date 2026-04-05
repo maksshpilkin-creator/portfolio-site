@@ -1,0 +1,291 @@
+# Project Rules
+
+## Project Overview
+This is a portfolio/web service project designed to showcase website creation capabilities and attract clients for website development services.
+
+## Tech Stack
+- Frontend: HTML5, CSS3, Vanilla JavaScript
+- Styling: Plain CSS with CSS Variables (no frameworks)
+- Backend: None (static pages)
+- Database: None
+- Deployment: Static hosting
+
+---
+
+## Code Structure Rules
+
+### File Organization
+```
+project-root/
+├── index.html
+├── styles/
+│   └── main.css
+├── scripts/
+│   └── main.js
+├── assets/
+│   ├── images/
+│   └── fonts/
+└── components/ (if using component-based architecture)
+```
+
+### HTML Structure
+- Use semantic HTML5 elements: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`
+- One `<h1>` per page - must be the main page title
+- Heading hierarchy: H1 → H2 → H3 (never skip levels)
+- All images must have `alt` attributes
+- All forms must have accessible labels
+- Use `lang="en"` on `<html>` tag
+- Max nesting depth: 4 levels
+
+### CSS Structure
+- Use BEM-lite naming convention: `.block__element`, `.block--modifier`
+- Use CSS variables for all colors, spacing, fonts: `var(--variable-name)`
+- Mobile-first approach: base styles for mobile, media queries for larger screens
+- Standard breakpoints: 768px (tablet), 1200px (desktop)
+- Avoid inline styles (`style="..."`)
+- No `!important` except for utility overrides
+- One selector per line, no comma-separated selectors on same line
+
+### JavaScript Structure
+- Use vanilla JavaScript only (no frameworks, no jQuery)
+- Use `const` by default, `let` when reassignment needed, never `var`
+- Use `querySelector`/`querySelectorAll` over `getElementById`
+- Use event delegation for lists and repeated elements
+- All scripts must have `defer` attribute
+- One function per logical operation
+- Max function length: 50 lines
+- Max file length: 500 lines
+
+---
+
+## File Naming Conventions
+
+### HTML Files
+- Use lowercase with hyphens: `about.html`, `contact-us.html`
+- Index files: `index.html` (never `home.html`)
+- Template files: `template-[name].html`
+
+### CSS Files
+- Use lowercase with hyphens: `main.css`, `responsive.css`
+- Component styles: `component-[name].css`
+- No spaces or underscores in filenames
+
+### JavaScript Files
+- Use lowercase with hyphens: `main.js`, `form-handler.js`
+- No spaces or underscores in filenames
+- One JS file per logical module
+
+### Asset Files
+- Images: lowercase with hyphens, include dimensions: `hero-1200x600.webp`
+- Use WebP format for all images
+- Fallback: JPG for older browsers
+
+---
+
+## Component/Function Size Limits
+
+### HTML Components
+- Max 200 lines per component file
+- One component per file
+- Components must be reusable
+
+### CSS Components
+- Max 150 lines per component stylesheet
+- One component's styles per file
+
+### JavaScript Functions
+- Max 50 lines per function
+- Max 3 parameters per function
+- One responsibility per function
+
+---
+
+## Error Handling Patterns
+
+### Form Validation
+- Use HTML5 built-in validation (`required`, `type="email"`, etc.)
+- Add JavaScript validation for custom rules
+- Display error messages inline, not `alert()`
+- Clear error messages after successful submission
+
+### JavaScript Errors
+- Wrap API calls in try-catch blocks
+- Log errors to console with descriptive messages
+- Provide user-friendly fallback UI
+- Never expose stack traces to users
+
+### Broken Images
+- Add `onerror` handler to fallback images
+- Use placeholder service for missing images
+
+---
+
+## Banned Words List
+
+Never use these words in code comments, documentation, UI text, or commit messages. They indicate generic AI-generated content.
+
+- seamless
+- robust
+- cutting-edge
+- innovative
+- mission-critical
+- leverage
+- synergy
+- world-class
+- performant
+- state-of-the-art
+- game-changing
+- revolutionary
+- ground-breaking
+- best-in-class
+- industry-leading
+- next-generation
+
+### Replacement Guide
+
+| Banned Word | Use Instead |
+|-------------|-------------|
+| seamless | easy, simple, smooth |
+| robust | reliable, stable, solid |
+| cutting-edge | modern, advanced, latest |
+| innovative | new, creative, original |
+| mission-critical | essential, important, vital |
+| leverage | use, utilize, build on |
+| synergy | collaboration, partnership |
+| world-class | expert, professional, excellent |
+| performant | fast, optimized, efficient |
+
+---
+
+## Code Style Requirements
+
+### Comments
+- Add comments for complex logic (why, not what)
+- Use `//` for single-line comments
+- Use `/* */` for multi-line comments
+- Comment language: English
+- Keep comments concise and relevant
+
+### Indentation
+- HTML: 2 spaces
+- CSS: 2 spaces
+- JavaScript: 2 spaces
+- No tabs, only spaces
+
+### Spacing
+- One space after commas in lists
+- No space before colons in CSS
+- Space before opening brace in CSS
+- No space before function parentheses in JS
+
+---
+
+## Anti-Hallucination Rules
+
+### Before Writing Code
+1. Verify the tech stack being used (no frameworks if plain HTML/CSS/JS specified)
+2. Check if similar components already exist in the project
+3. Confirm file paths before referencing them
+4. Verify browser compatibility for features used
+
+### Code Verification
+1. All external libraries must be listed in project documentation
+2. All custom functions must be defined before use
+3. All CSS classes referenced in HTML must exist in CSS files
+4. All images referenced must exist in assets folder
+
+### Common AI Mistakes to Avoid
+- Never import React/Vue/Next.js if tech stack is plain HTML/CSS/JS
+- Never use Tailwind classes if plain CSS is specified
+- Never create backend code if project is static
+- Never use database connections if no database is specified
+- Never assume external APIs exist without documentation
+- Never use placeholder images in final code (use real images or placeholder services)
+
+---
+
+## Performance Requirements
+
+### Images
+- All images must be compressed
+- Use WebP format
+- Specify width and height attributes
+- Lazy load below-the-fold images: `loading="lazy"`
+
+### CSS
+- Minify CSS for production
+- Remove unused CSS
+- Use efficient selectors (avoid deep nesting)
+
+### JavaScript
+- Minify JS for production
+- Remove unused functions
+- Load scripts with `defer`
+
+---
+
+## Accessibility Requirements
+
+- All images must have descriptive `alt` text
+- Form inputs must have associated labels
+- Buttons must have minimum 44x44px tap targets
+- Color contrast ratio: minimum 4.5:1 for text
+- Use semantic HTML elements
+- Add ARIA labels for icon-only buttons
+- Support keyboard navigation
+- Ensure focus states are visible
+
+---
+
+## SEO Requirements
+
+- Unique `<title>` tag on each page
+- Meta description on each page (max 160 characters)
+- Proper heading hierarchy (H1 → H2 → H3)
+- Use semantic HTML
+- Include `lang` attribute on HTML tag
+- Add canonical URLs
+- Use descriptive URLs (no query strings for static pages)
+
+---
+
+## Quality Checklist
+
+Before committing code:
+- [ ] Code follows naming conventions
+- [ ] No banned words used
+- [ ] All images have alt text
+- [ ] Forms have proper labels
+- [ ] Mobile responsive tested
+- [ ] Console is free of errors
+- [ ] All functions are documented
+- [ ] No hardcoded values (use variables)
+- [ ] CSS uses variables for colors/spacing
+- [ ] JavaScript uses `const`/`let`, never `var`
+
+---
+
+## Commit Message Format
+
+Use conventional commits:
+```
+type(scope): description
+
+Examples:
+feat(navigation): add mobile menu toggle
+fix(contact): correct form validation error
+docs(readme): update installation instructions
+style(hero): improve button hover effect
+refactor(css): extract variables to design system
+```
+
+---
+
+## Testing Requirements
+
+- Test on Chrome, Firefox, Safari, Edge
+- Test on mobile (375px), tablet (768px), desktop (1200px)
+- Test form submissions
+- Test all interactive elements
+- Verify no console errors
+- Check accessibility with screen reader
